@@ -1,0 +1,14 @@
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+
+# Données locales et exports générés
+data/
+*.csv
+*.parquet
+*.sqlite
+*.sqlite-*
+*.db
+*.jsonl
+*.zip
