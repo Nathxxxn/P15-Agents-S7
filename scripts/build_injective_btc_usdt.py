@@ -1,7 +1,17 @@
 #!/usr/bin/env python3
-"""Collecte BTC/USDT PERP Injective et exporte deux tables journalières façon TEF."""
+"""Collecte BTC/USDT PERP du 8 novembre 2021 au 19 mai 2026.
 
+Deux CSV sont produits par année et deux autres pour la période entière.
+Les positions sont des variations cumulées depuis le début de chaque année
+dans les fichiers annuels, et depuis le 8 novembre 2021 dans le panel continu.
+Ce ne sont pas des avoirs absolus.
+"""
+
+import argparse
 import csv
+import heapq
+import itertools
+import shutil
 import sqlite3
 import time
 from collections import defaultdict
@@ -12,10 +22,15 @@ from pathlib import Path
 import requests
 
 ROOT = Path(__file__).resolve().parents[1]
+CLEAN_DIR = ROOT / "data/clean/injective"
+ANNUAL_DIR = CLEAN_DIR / "annuel"
 API = "https://sentry.exchange.grpc-web.injective.network/api/exchange/derivative"
 MARKET_ID = "0x4ca0f92fc28be0c9761326016b5a1a2177dd6375558365116b5bdda9abc229ce"
 MARKET = "BTC/USDT PERP"
 PAGE_SIZE = 1000
+FIRST_DAY = date(2021, 11, 8)
+LAST_DAY = date(2026, 5, 19)
+MIN_FREE_BYTES = 750_000_000
 
 
 def days_between(first, last):
@@ -76,6 +91,13 @@ def collect_day(conn, session, day):
         print(f"{day_text}: {cached[0]} exécutions (déjà collectées)", flush=True)
         return
 
+    free = shutil.disk_usage(ROOT).free
+    if free < MIN_FREE_BYTES:
+        raise RuntimeError(
+            f"Espace disque insuffisant ({free / 1e9:.2f} Go libres). "
+            "La collecte peut être reprise après libération d'espace."
+        )
+
     start = int(datetime.combine(day, datetime.min.time(), tzinfo=timezone.utc).timestamp() * 1000)
     skip = 0
     with conn:
@@ -125,6 +147,7 @@ def number(value):
 
 
 def write_csv(path, fields, rows):
+    path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name(path.name + ".tmp")
     with temporary.open("w", newline="", encoding="utf-8") as output:
         writer = csv.DictWriter(output, fieldnames=fields)
@@ -163,6 +186,18 @@ def export_csvs(conn, first, last, scale, output_dir):
         records += 1
 
     all_days = [day.isoformat() for day in days_between(first, last)]
+    completed = conn.execute(
+        "SELECT COUNT(*) FROM completed_days WHERE market_id=? AND day BETWEEN ? AND ?",
+        (MARKET_ID, first.isoformat(), last.isoformat()),
+    ).fetchone()[0]
+    if completed != len(all_days):
+        raise RuntimeError(f"Collecte incomplète : {completed}/{len(all_days)} jours")
+    expected_records = conn.execute(
+        "SELECT SUM(records) FROM completed_days WHERE market_id=? AND day BETWEEN ? AND ?",
+        (MARKET_ID, first.isoformat(), last.isoformat()),
+    ).fetchone()[0]
+    if records != expected_records:
+        raise RuntimeError(f"Nombre d'exécutions incohérent : {records} != {expected_records}")
     suffix = str(first.year)
 
     prices_path = output_dir / f"BTC_Prices_{suffix}.csv"
@@ -193,21 +228,111 @@ def export_csvs(conn, first, last, scale, output_dir):
     print(f"{records} exécutions utilisées ; positions relatives au premier jour.", flush=True)
 
 
-def main():
-    first, last = date(2024, 1, 1), date(2024, 12, 31)
+def annual_wallet_groups(year):
+    path = ANNUAL_DIR / f"BTC_Investors_{year}.csv"
+    with path.open(newline="", encoding="utf-8") as source:
+        reader = csv.DictReader(source)
+        for wallet, rows in itertools.groupby(reader, lambda row: row["investor_id"]):
+            yield wallet, year, list(rows)
 
-    db_path = ROOT / "data/raw/injective/BTC_USDT_PERP_2024.sqlite"
-    db_path.parent.mkdir(parents=True, exist_ok=True)
+
+def export_combined():
+    """Assemble les CSV annuels sans charger le panel complet en mémoire."""
+    years = range(FIRST_DAY.year, LAST_DAY.year + 1)
+    price_path = CLEAN_DIR / "BTC_Prices_2021_2026.csv"
+    investor_path = CLEAN_DIR / "BTC_Investors_2021_2026.csv"
+    price_fields = ["id_price", "date", "close", "open", "max", "min", "volume"]
+    investor_fields = ["investor_id", "date", "position"]
+    all_days = {
+        year: [day.isoformat() for day in days_between(
+            max(FIRST_DAY, date(year, 1, 1)), min(LAST_DAY, date(year, 12, 31))
+        )]
+        for year in years
+    }
+
+    def price_rows():
+        ordinal = 0
+        for year in years:
+            with (ANNUAL_DIR / f"BTC_Prices_{year}.csv").open(newline="", encoding="utf-8") as source:
+                rows = csv.DictReader(source)
+                if rows.fieldnames != price_fields:
+                    raise ValueError(f"Colonnes de prix inattendues pour {year}")
+                for expected_day in all_days[year]:
+                    row = next(rows, None)
+                    if row is None or row["date"] != expected_day:
+                        raise ValueError(f"Jour de prix manquant ou désordonné : {expected_day}")
+                    ordinal += 1
+                    row["id_price"] = ordinal
+                    yield row
+                if next(rows, None) is not None:
+                    raise ValueError(f"Jours de prix supplémentaires pour {year}")
+
+    write_csv(price_path, price_fields, price_rows())
+
+    def investor_rows():
+        nonlocal wallet_count
+        streams = [annual_wallet_groups(year) for year in years]
+        merged = heapq.merge(*streams)
+        for wallet, groups in itertools.groupby(merged, lambda item: item[0]):
+            wallet_count += 1
+            annual = {year: rows for _, year, rows in groups}
+            offset = Decimal(0)
+            for year in years:
+                rows = annual.get(year)
+                if rows is None:
+                    for day in all_days[year]:
+                        yield {"investor_id": wallet, "date": day, "position": number(offset)}
+                    continue
+                if len(rows) != len(all_days[year]):
+                    raise ValueError(f"Panel incomplet pour {wallet} en {year}")
+                for row, day in zip(rows, all_days[year]):
+                    if row["date"] != day:
+                        raise ValueError(f"Jour inattendu pour {wallet} : {row['date']}")
+                    yield {
+                        "investor_id": wallet, "date": day,
+                        "position": number(offset + Decimal(row["position"])),
+                    }
+                offset += Decimal(rows[-1]["position"])
+
+    wallet_count = 0
+    write_csv(investor_path, investor_fields, investor_rows())
+    print(f"{price_path}: {sum(map(len, all_days.values()))} jours", flush=True)
+    print(f"{investor_path}: {wallet_count} wallets, positions cumulées sur toute la période", flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--years", nargs="+", type=int, choices=range(2021, 2027),
+        default=list(range(2021, 2027)), metavar="YEAR",
+        help="Années à collecter (2021 à 2026 ; toutes par défaut).",
+    )
+    parser.add_argument(
+        "--combine-only", action="store_true",
+        help="Reconstitue seulement les deux CSV continus à partir des CSV annuels.",
+    )
+    args = parser.parse_args()
+    if args.combine_only:
+        export_combined()
+        return
     with requests.Session() as session:
         market = request_json(session, f"v1/markets/{MARKET_ID}")["market"]
         if market["ticker"] != MARKET:
             raise ValueError(f"Marché inattendu : {market['ticker']}")
         scale = Decimal(10) ** int(market["oracleScaleFactor"])
-        with sqlite3.connect(db_path) as conn:
-            init_db(conn)
-            for day in days_between(first, last):
-                collect_day(conn, session, day)
-            export_csvs(conn, first, last, scale, ROOT)
+        for year in sorted(set(args.years)):
+            first = max(FIRST_DAY, date(year, 1, 1))
+            last = min(LAST_DAY, date(year, 12, 31))
+            db_path = ROOT / f"data/raw/injective/BTC_USDT_PERP_{year}.sqlite"
+            db_path.parent.mkdir(parents=True, exist_ok=True)
+            print(f"\n{year} : {first} au {last}", flush=True)
+            with sqlite3.connect(db_path) as conn:
+                init_db(conn)
+                for day in days_between(first, last):
+                    collect_day(conn, session, day)
+                export_csvs(conn, first, last, scale, ANNUAL_DIR)
+    if set(args.years) == set(range(FIRST_DAY.year, LAST_DAY.year + 1)):
+        export_combined()
 
 
 if __name__ == "__main__":
