@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "experiments": [
+    "paper",
+    "robustness",
+    "observables",
+    "profiles"
+  ],
+  "config": {
+    "paper": {
+      "retained_steps": 400,
+      "burn_in": 0,
+      "seed": 20260123,
+      "delta": 0.01
+    },
+    "analysis": {
+      "retained_steps": 400,
+      "burn_in": 40,
+      "seed_start": 12345,
+      "seed_count": 2,
+      "steps": [
+        0.01,
+        0.001,
+        0.0001
+      ],
+      "comparison_step": 0.0001,
+      "relative_gap": 0.15,
+      "windows": [
+        {
+          "name": "longer",
+          "retained_steps": 600,
+          "burn_in": 40
+        }
+      ]
+    },
+    "initial": {
+      "price": 0.0,
+      "value": "table1",
+      "momentum": 0.0,
+      "previous_return": 0.0
+    },
+    "profile_assets": [
+      "US"
+    ],
+    "profile_offsets": [
+      -0.2,
+      -0.01,
+      -0.001,
+      0.0,
+      0.001,
+      0.01,
+      0.2
+    ],
+    "retain_jacobians": true
+  },
+  "model": "Kurth et al. Eq. (13), linear fundamentalists and one chartist timescale",
+  "discretization": "One-month discrete step with lagged de-drifted price return in momentum",
+  "dt_months": 1.0,
+  "fixed_drift": 0.0,
+  "dtype": "float64",
+  "hardware": "CPU",
+  "rng": "NumPy PCG64, two SeedSequence children per seed",
+  "sign_convention": "The largest absolute coefficient of an eigenvector is positive",
+  "parameter_order": [
+    "kappa",
+    "beta",
+    "gamma",
+    "alpha",
+    "sigma_N",
+    "sigma_V"
+  ],
+  "state_order": [
+    "price",
+    "value",
+    "momentum",
+    "previous_return"
+  ],
+  "relative_rank_thresholds": [
+    0.01,
+    0.0001,
+    1e-06,
+    1e-08
+  ],
+  "assets": [
+    {
+      "asset": "US",
+      "asset_class": "Stock indices",
+      "reference_parameters": [
+        0.027,
+        0.076,
+        4.168,
+        0.2,
+        0.043,
+        0.011
+      ],
+      "table1_v0": 0.017,
+      "initial_state": [
+        0.0,
+        0.017,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "asset": "SUGAR",
+      "asset_class": "Commodities",
+      "reference_parameters": [
+        0.063,
+        0.146,
+        2.246,
+        0.2,
+        0.073,
+        0.02
+      ],
+      "table1_v0": -0.011,
+      "initial_state": [
+        0.0,
+        -0.011,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "asset": "CORN",
+      "asset_class": "Commodities",
+      "reference_parameters": [
+        0.096,
+        -0.027,
+        2.324,
+        0.2,
+        0.119,
+        0.033
+      ],
+      "table1_v0": 0.103,
+      "initial_state": [
+        0.0,
+        0.103,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "warnings": [
+    "CORN uses signed log coordinates for negative beta."
+  ],
+  "files": [
+    {
+      "kind": "paper",
+      "file": "paper_US.npz",
+      "asset": "US",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "baseline",
+      "file": "baseline_US.npz",
+      "asset": "US",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "window",
+      "file": "window_longer_US.npz",
+      "window": "longer",
+      "asset": "US",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "profiles",
+      "file": "profiles_US.npz",
+      "asset": "US",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "paper",
+      "file": "paper_SUGAR.npz",
+      "asset": "SUGAR",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "baseline",
+      "file": "baseline_SUGAR.npz",
+      "asset": "SUGAR",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "window",
+      "file": "window_longer_SUGAR.npz",
+      "window": "longer",
+      "asset": "SUGAR",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "paper",
+      "file": "paper_CORN.npz",
+      "asset": "CORN",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "baseline",
+      "file": "baseline_CORN.npz",
+      "asset": "CORN",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "window",
+      "file": "window_longer_CORN.npz",
+      "window": "longer",
+      "asset": "CORN",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "class",
+      "file": "class_stock_indices.npz",
+      "asset_class": "Stock indices",
+      "assets": [
+        "US"
+      ]
+    },
+    {
+      "kind": "class",
+      "file": "class_commodities.npz",
+      "asset_class": "Commodities",
+      "assets": [
+        "SUGAR",
+        "CORN"
+      ]
+    }
+  ],
+  "runtime_seconds": 2.5370799000083935,
+  "versions": {
+    "python": "3.13.13",
+    "numpy": "2.4.4",
+    "numba": "0.65.1"
+  }
+}

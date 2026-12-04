@@ -1,0 +1,1391 @@
+{
+  "schema_version": 1,
+  "experiments": [
+    "paper",
+    "robustness",
+    "observables",
+    "profiles"
+  ],
+  "config": {
+    "paper": {
+      "retained_steps": 10000,
+      "burn_in": 0,
+      "seed": 20260123,
+      "delta": 0.01
+    },
+    "analysis": {
+      "retained_steps": 10000,
+      "burn_in": 1000,
+      "seed_start": 12345,
+      "seed_count": 20,
+      "steps": [
+        0.01,
+        0.001,
+        0.0001
+      ],
+      "comparison_step": 0.0001,
+      "relative_gap": 0.15,
+      "windows": [
+        {
+          "name": "no_burn_in",
+          "retained_steps": 10000,
+          "burn_in": 0
+        },
+        {
+          "name": "longer",
+          "retained_steps": 20000,
+          "burn_in": 1000
+        }
+      ]
+    },
+    "initial": {
+      "price": 0.0,
+      "value": "table1",
+      "momentum": 0.0,
+      "previous_return": 0.0
+    },
+    "profile_assets": [
+      "US"
+    ],
+    "profile_offsets": [
+      -0.3,
+      -0.2,
+      -0.1,
+      -0.05,
+      -0.02,
+      -0.01,
+      -0.003,
+      -0.001,
+      0.0,
+      0.001,
+      0.003,
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.3
+    ],
+    "retain_jacobians": false
+  },
+  "model": "Kurth et al. Eq. (13), linear fundamentalists and one chartist timescale",
+  "discretization": "One-month discrete step with lagged de-drifted price return in momentum",
+  "dt_months": 1.0,
+  "fixed_drift": 0.0,
+  "dtype": "float64",
+  "hardware": "CPU",
+  "rng": "NumPy PCG64, two SeedSequence children per seed",
+  "sign_convention": "The largest absolute coefficient of an eigenvector is positive",
+  "parameter_order": [
+    "kappa",
+    "beta",
+    "gamma",
+    "alpha",
+    "sigma_N",
+    "sigma_V"
+  ],
+  "state_order": [
+    "price",
+    "value",
+    "momentum",
+    "previous_return"
+  ],
+  "relative_rank_thresholds": [
+    0.01,
+    0.0001,
+    1e-06,
+    1e-08
+  ],
+  "assets": [
+    {
+      "asset": "US",
+      "asset_class": "Stock indices",
+      "reference_parameters": [
+        0.027,
+        0.076,
+        4.168,
+        0.2,
+        0.043,
+        0.011
+      ],
+      "table1_v0": 0.017,
+      "initial_state": [
+        0.0,
+        0.017,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "asset": "UK",
+      "asset_class": "Stock indices",
+      "reference_parameters": [
+        0.026,
+        0.1,
+        4.101,
+        0.2,
+        0.036,
+        0.009
+      ],
+      "table1_v0": 0.019,
+      "initial_state": [
+        0.0,
+        0.019,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "asset": "AU",
+      "asset_class": "Stock indices",
+      "reference_parameters": [
+        0.028,
+        0.079,
+        4.238,
+        0.2,
+        0.039,
+        0.01
+      ],
+      "table1_v0": 0.012,
+      "initial_state": [
+        0.0,
+        0.012,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "asset": "CH",
+      "asset_class": "Stock indices",
+      "reference_parameters": [
+        0.034,
+        0.1,
+        4.232,
+        0.2,
+        0.043,
+        0.011
+      ],
+      "table1_v0": 0.024,
+      "initial_state": [
+        0.0,
+        0.024,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "asset": "JP",
+      "asset_class": "Stock indices",
+      "reference_parameters": [
+        0.028,
+        0.095,
+        4.147,
+        0.2,
+        0.058,
+        0.015
+      ],
+      "table1_v0": 0.128,
+      "initial_state": [
+        0.0,
+        0.128,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "asset": "CA",
+      "asset_class": "Stock indices",
+      "reference_parameters": [
+        0.045,
+        0.101,
+        4.138,
+        0.2,
+        0.045,
+        0.012
+      ],
+      "table1_v0": 0.027,
+      "initial_state": [
+        0.0,
+        0.027,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "asset": "DE",
+      "asset_class": "Stock indices",
+      "reference_parameters": [
+        0.036,
+        0.125,
+        4.279,
+        0.2,
+        0.044,
+        0.011
+      ],
+      "table1_v0": 0.025,
+      "initial_state": [
+        0.0,
+        0.025,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "asset": "SUGAR",
+      "asset_class": "Commodities",
+      "reference_parameters": [
+        0.063,
+        0.146,
+        2.246,
+        0.2,
+        0.073,
+        0.02
+      ],
+      "table1_v0": -0.011,
+      "initial_state": [
+        0.0,
+        -0.011,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "asset": "CORN",
+      "asset_class": "Commodities",
+      "reference_parameters": [
+        0.096,
+        -0.027,
+        2.324,
+        0.2,
+        0.119,
+        0.033
+      ],
+      "table1_v0": 0.103,
+      "initial_state": [
+        0.0,
+        0.103,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "asset": "LCATTLE",
+      "asset_class": "Commodities",
+      "reference_parameters": [
+        0.27,
+        0.381,
+        2.198,
+        0.2,
+        0.045,
+        0.013
+      ],
+      "table1_v0": 0.004,
+      "initial_state": [
+        0.0,
+        0.004,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "asset": "WHEAT",
+      "asset_class": "Commodities",
+      "reference_parameters": [
+        0.081,
+        -0.002,
+        2.518,
+        0.2,
+        0.092,
+        0.025
+      ],
+      "table1_v0": -0.066,
+      "initial_state": [
+        0.0,
+        -0.066,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "asset": "COPPER",
+      "asset_class": "Commodities",
+      "reference_parameters": [
+        0.055,
+        0.059,
+        2.1,
+        0.2,
+        0.061,
+        0.017
+      ],
+      "table1_v0": 0.044,
+      "initial_state": [
+        0.0,
+        0.044,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "asset": "NATGAS",
+      "asset_class": "Commodities",
+      "reference_parameters": [
+        0.195,
+        -0.111,
+        2.321,
+        0.2,
+        0.174,
+        0.048
+      ],
+      "table1_v0": 0.104,
+      "initial_state": [
+        0.0,
+        0.104,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "asset": "CRUDE",
+      "asset_class": "Commodities",
+      "reference_parameters": [
+        0.089,
+        0.276,
+        2.766,
+        0.2,
+        0.106,
+        0.029
+      ],
+      "table1_v0": -0.362,
+      "initial_state": [
+        0.0,
+        -0.362,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "asset": "USBND",
+      "asset_class": "Bonds",
+      "reference_parameters": [
+        0.069,
+        0.048,
+        5.316,
+        0.2,
+        0.046,
+        0.003
+      ],
+      "table1_v0": -0.002,
+      "initial_state": [
+        0.0,
+        -0.002,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "asset": "UKBND",
+      "asset_class": "Bonds",
+      "reference_parameters": [
+        0.084,
+        0.068,
+        5.382,
+        0.2,
+        0.048,
+        0.003
+      ],
+      "table1_v0": 0.006,
+      "initial_state": [
+        0.0,
+        0.006,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "asset": "CHBND",
+      "asset_class": "Bonds",
+      "reference_parameters": [
+        0.062,
+        0.089,
+        4.802,
+        0.2,
+        0.051,
+        0.004
+      ],
+      "table1_v0": -0.004,
+      "initial_state": [
+        0.0,
+        -0.004,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "asset": "JPBND",
+      "asset_class": "Bonds",
+      "reference_parameters": [
+        0.038,
+        -0.008,
+        6.066,
+        0.2,
+        0.087,
+        0.006
+      ],
+      "table1_v0": -0.035,
+      "initial_state": [
+        0.0,
+        -0.035,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "asset": "AUBND",
+      "asset_class": "Bonds",
+      "reference_parameters": [
+        0.066,
+        0.067,
+        5.849,
+        0.2,
+        0.045,
+        0.003
+      ],
+      "table1_v0": -0.001,
+      "initial_state": [
+        0.0,
+        -0.001,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "asset": "CABND",
+      "asset_class": "Bonds",
+      "reference_parameters": [
+        0.068,
+        0.064,
+        4.901,
+        0.2,
+        0.036,
+        0.003
+      ],
+      "table1_v0": -0.0,
+      "initial_state": [
+        0.0,
+        -0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "asset": "DEBND",
+      "asset_class": "Bonds",
+      "reference_parameters": [
+        0.066,
+        0.103,
+        4.574,
+        0.2,
+        0.045,
+        0.003
+      ],
+      "table1_v0": -0.005,
+      "initial_state": [
+        0.0,
+        -0.005,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "asset": "CHFUSD",
+      "asset_class": "Currencies",
+      "reference_parameters": [
+        0.035,
+        0.032,
+        6.455,
+        0.2,
+        0.035,
+        0.006
+      ],
+      "table1_v0": -0.007,
+      "initial_state": [
+        0.0,
+        -0.007,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "asset": "JPYUSD",
+      "asset_class": "Currencies",
+      "reference_parameters": [
+        0.033,
+        0.057,
+        6.451,
+        0.2,
+        0.032,
+        0.005
+      ],
+      "table1_v0": -0.017,
+      "initial_state": [
+        0.0,
+        -0.017,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "asset": "AUDUSD",
+      "asset_class": "Currencies",
+      "reference_parameters": [
+        0.04,
+        0.028,
+        7.011,
+        0.2,
+        0.033,
+        0.005
+      ],
+      "table1_v0": -0.002,
+      "initial_state": [
+        0.0,
+        -0.002,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "asset": "GBPUSD",
+      "asset_class": "Currencies",
+      "reference_parameters": [
+        0.044,
+        0.051,
+        6.701,
+        0.2,
+        0.029,
+        0.005
+      ],
+      "table1_v0": -0.013,
+      "initial_state": [
+        0.0,
+        -0.013,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "asset": "CADUSD",
+      "asset_class": "Currencies",
+      "reference_parameters": [
+        0.019,
+        0.004,
+        6.764,
+        0.2,
+        0.019,
+        0.003
+      ],
+      "table1_v0": -0.013,
+      "initial_state": [
+        0.0,
+        -0.013,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "asset": "EURUSD",
+      "asset_class": "Currencies",
+      "reference_parameters": [
+        0.025,
+        0.03,
+        6.403,
+        0.2,
+        0.032,
+        0.005
+      ],
+      "table1_v0": -0.014,
+      "initial_state": [
+        0.0,
+        -0.014,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "warnings": [
+    "CORN uses signed log coordinates for negative beta.",
+    "WHEAT uses signed log coordinates for negative beta.",
+    "NATGAS uses signed log coordinates for negative beta.",
+    "JPBND uses signed log coordinates for negative beta."
+  ],
+  "files": [
+    {
+      "kind": "paper",
+      "file": "paper_US.npz",
+      "asset": "US",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "baseline",
+      "file": "baseline_US.npz",
+      "asset": "US",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "window",
+      "file": "window_no_burn_in_US.npz",
+      "window": "no_burn_in",
+      "asset": "US",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "window",
+      "file": "window_longer_US.npz",
+      "window": "longer",
+      "asset": "US",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "profiles",
+      "file": "profiles_US.npz",
+      "asset": "US",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "paper",
+      "file": "paper_UK.npz",
+      "asset": "UK",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "baseline",
+      "file": "baseline_UK.npz",
+      "asset": "UK",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "window",
+      "file": "window_no_burn_in_UK.npz",
+      "window": "no_burn_in",
+      "asset": "UK",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "window",
+      "file": "window_longer_UK.npz",
+      "window": "longer",
+      "asset": "UK",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "paper",
+      "file": "paper_AU.npz",
+      "asset": "AU",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "baseline",
+      "file": "baseline_AU.npz",
+      "asset": "AU",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "window",
+      "file": "window_no_burn_in_AU.npz",
+      "window": "no_burn_in",
+      "asset": "AU",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "window",
+      "file": "window_longer_AU.npz",
+      "window": "longer",
+      "asset": "AU",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "paper",
+      "file": "paper_CH.npz",
+      "asset": "CH",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "baseline",
+      "file": "baseline_CH.npz",
+      "asset": "CH",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "window",
+      "file": "window_no_burn_in_CH.npz",
+      "window": "no_burn_in",
+      "asset": "CH",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "window",
+      "file": "window_longer_CH.npz",
+      "window": "longer",
+      "asset": "CH",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "paper",
+      "file": "paper_JP.npz",
+      "asset": "JP",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "baseline",
+      "file": "baseline_JP.npz",
+      "asset": "JP",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "window",
+      "file": "window_no_burn_in_JP.npz",
+      "window": "no_burn_in",
+      "asset": "JP",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "window",
+      "file": "window_longer_JP.npz",
+      "window": "longer",
+      "asset": "JP",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "paper",
+      "file": "paper_CA.npz",
+      "asset": "CA",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "baseline",
+      "file": "baseline_CA.npz",
+      "asset": "CA",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "window",
+      "file": "window_no_burn_in_CA.npz",
+      "window": "no_burn_in",
+      "asset": "CA",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "window",
+      "file": "window_longer_CA.npz",
+      "window": "longer",
+      "asset": "CA",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "paper",
+      "file": "paper_DE.npz",
+      "asset": "DE",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "baseline",
+      "file": "baseline_DE.npz",
+      "asset": "DE",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "window",
+      "file": "window_no_burn_in_DE.npz",
+      "window": "no_burn_in",
+      "asset": "DE",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "window",
+      "file": "window_longer_DE.npz",
+      "window": "longer",
+      "asset": "DE",
+      "asset_class": "Stock indices"
+    },
+    {
+      "kind": "paper",
+      "file": "paper_SUGAR.npz",
+      "asset": "SUGAR",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "baseline",
+      "file": "baseline_SUGAR.npz",
+      "asset": "SUGAR",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "window",
+      "file": "window_no_burn_in_SUGAR.npz",
+      "window": "no_burn_in",
+      "asset": "SUGAR",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "window",
+      "file": "window_longer_SUGAR.npz",
+      "window": "longer",
+      "asset": "SUGAR",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "paper",
+      "file": "paper_CORN.npz",
+      "asset": "CORN",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "baseline",
+      "file": "baseline_CORN.npz",
+      "asset": "CORN",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "window",
+      "file": "window_no_burn_in_CORN.npz",
+      "window": "no_burn_in",
+      "asset": "CORN",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "window",
+      "file": "window_longer_CORN.npz",
+      "window": "longer",
+      "asset": "CORN",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "paper",
+      "file": "paper_LCATTLE.npz",
+      "asset": "LCATTLE",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "baseline",
+      "file": "baseline_LCATTLE.npz",
+      "asset": "LCATTLE",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "window",
+      "file": "window_no_burn_in_LCATTLE.npz",
+      "window": "no_burn_in",
+      "asset": "LCATTLE",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "window",
+      "file": "window_longer_LCATTLE.npz",
+      "window": "longer",
+      "asset": "LCATTLE",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "paper",
+      "file": "paper_WHEAT.npz",
+      "asset": "WHEAT",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "baseline",
+      "file": "baseline_WHEAT.npz",
+      "asset": "WHEAT",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "window",
+      "file": "window_no_burn_in_WHEAT.npz",
+      "window": "no_burn_in",
+      "asset": "WHEAT",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "window",
+      "file": "window_longer_WHEAT.npz",
+      "window": "longer",
+      "asset": "WHEAT",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "paper",
+      "file": "paper_COPPER.npz",
+      "asset": "COPPER",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "baseline",
+      "file": "baseline_COPPER.npz",
+      "asset": "COPPER",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "window",
+      "file": "window_no_burn_in_COPPER.npz",
+      "window": "no_burn_in",
+      "asset": "COPPER",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "window",
+      "file": "window_longer_COPPER.npz",
+      "window": "longer",
+      "asset": "COPPER",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "paper",
+      "file": "paper_NATGAS.npz",
+      "asset": "NATGAS",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "baseline",
+      "file": "baseline_NATGAS.npz",
+      "asset": "NATGAS",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "window",
+      "file": "window_no_burn_in_NATGAS.npz",
+      "window": "no_burn_in",
+      "asset": "NATGAS",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "window",
+      "file": "window_longer_NATGAS.npz",
+      "window": "longer",
+      "asset": "NATGAS",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "paper",
+      "file": "paper_CRUDE.npz",
+      "asset": "CRUDE",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "baseline",
+      "file": "baseline_CRUDE.npz",
+      "asset": "CRUDE",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "window",
+      "file": "window_no_burn_in_CRUDE.npz",
+      "window": "no_burn_in",
+      "asset": "CRUDE",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "window",
+      "file": "window_longer_CRUDE.npz",
+      "window": "longer",
+      "asset": "CRUDE",
+      "asset_class": "Commodities"
+    },
+    {
+      "kind": "paper",
+      "file": "paper_USBND.npz",
+      "asset": "USBND",
+      "asset_class": "Bonds"
+    },
+    {
+      "kind": "baseline",
+      "file": "baseline_USBND.npz",
+      "asset": "USBND",
+      "asset_class": "Bonds"
+    },
+    {
+      "kind": "window",
+      "file": "window_no_burn_in_USBND.npz",
+      "window": "no_burn_in",
+      "asset": "USBND",
+      "asset_class": "Bonds"
+    },
+    {
+      "kind": "window",
+      "file": "window_longer_USBND.npz",
+      "window": "longer",
+      "asset": "USBND",
+      "asset_class": "Bonds"
+    },
+    {
+      "kind": "paper",
+      "file": "paper_UKBND.npz",
+      "asset": "UKBND",
+      "asset_class": "Bonds"
+    },
+    {
+      "kind": "baseline",
+      "file": "baseline_UKBND.npz",
+      "asset": "UKBND",
+      "asset_class": "Bonds"
+    },
+    {
+      "kind": "window",
+      "file": "window_no_burn_in_UKBND.npz",
+      "window": "no_burn_in",
+      "asset": "UKBND",
+      "asset_class": "Bonds"
+    },
+    {
+      "kind": "window",
+      "file": "window_longer_UKBND.npz",
+      "window": "longer",
+      "asset": "UKBND",
+      "asset_class": "Bonds"
+    },
+    {
+      "kind": "paper",
+      "file": "paper_CHBND.npz",
+      "asset": "CHBND",
+      "asset_class": "Bonds"
+    },
+    {
+      "kind": "baseline",
+      "file": "baseline_CHBND.npz",
+      "asset": "CHBND",
+      "asset_class": "Bonds"
+    },
+    {
+      "kind": "window",
+      "file": "window_no_burn_in_CHBND.npz",
+      "window": "no_burn_in",
+      "asset": "CHBND",
+      "asset_class": "Bonds"
+    },
+    {
+      "kind": "window",
+      "file": "window_longer_CHBND.npz",
+      "window": "longer",
+      "asset": "CHBND",
+      "asset_class": "Bonds"
+    },
+    {
+      "kind": "paper",
+      "file": "paper_JPBND.npz",
+      "asset": "JPBND",
+      "asset_class": "Bonds"
+    },
+    {
+      "kind": "baseline",
+      "file": "baseline_JPBND.npz",
+      "asset": "JPBND",
+      "asset_class": "Bonds"
+    },
+    {
+      "kind": "window",
+      "file": "window_no_burn_in_JPBND.npz",
+      "window": "no_burn_in",
+      "asset": "JPBND",
+      "asset_class": "Bonds"
+    },
+    {
+      "kind": "window",
+      "file": "window_longer_JPBND.npz",
+      "window": "longer",
+      "asset": "JPBND",
+      "asset_class": "Bonds"
+    },
+    {
+      "kind": "paper",
+      "file": "paper_AUBND.npz",
+      "asset": "AUBND",
+      "asset_class": "Bonds"
+    },
+    {
+      "kind": "baseline",
+      "file": "baseline_AUBND.npz",
+      "asset": "AUBND",
+      "asset_class": "Bonds"
+    },
+    {
+      "kind": "window",
+      "file": "window_no_burn_in_AUBND.npz",
+      "window": "no_burn_in",
+      "asset": "AUBND",
+      "asset_class": "Bonds"
+    },
+    {
+      "kind": "window",
+      "file": "window_longer_AUBND.npz",
+      "window": "longer",
+      "asset": "AUBND",
+      "asset_class": "Bonds"
+    },
+    {
+      "kind": "paper",
+      "file": "paper_CABND.npz",
+      "asset": "CABND",
+      "asset_class": "Bonds"
+    },
+    {
+      "kind": "baseline",
+      "file": "baseline_CABND.npz",
+      "asset": "CABND",
+      "asset_class": "Bonds"
+    },
+    {
+      "kind": "window",
+      "file": "window_no_burn_in_CABND.npz",
+      "window": "no_burn_in",
+      "asset": "CABND",
+      "asset_class": "Bonds"
+    },
+    {
+      "kind": "window",
+      "file": "window_longer_CABND.npz",
+      "window": "longer",
+      "asset": "CABND",
+      "asset_class": "Bonds"
+    },
+    {
+      "kind": "paper",
+      "file": "paper_DEBND.npz",
+      "asset": "DEBND",
+      "asset_class": "Bonds"
+    },
+    {
+      "kind": "baseline",
+      "file": "baseline_DEBND.npz",
+      "asset": "DEBND",
+      "asset_class": "Bonds"
+    },
+    {
+      "kind": "window",
+      "file": "window_no_burn_in_DEBND.npz",
+      "window": "no_burn_in",
+      "asset": "DEBND",
+      "asset_class": "Bonds"
+    },
+    {
+      "kind": "window",
+      "file": "window_longer_DEBND.npz",
+      "window": "longer",
+      "asset": "DEBND",
+      "asset_class": "Bonds"
+    },
+    {
+      "kind": "paper",
+      "file": "paper_CHFUSD.npz",
+      "asset": "CHFUSD",
+      "asset_class": "Currencies"
+    },
+    {
+      "kind": "baseline",
+      "file": "baseline_CHFUSD.npz",
+      "asset": "CHFUSD",
+      "asset_class": "Currencies"
+    },
+    {
+      "kind": "window",
+      "file": "window_no_burn_in_CHFUSD.npz",
+      "window": "no_burn_in",
+      "asset": "CHFUSD",
+      "asset_class": "Currencies"
+    },
+    {
+      "kind": "window",
+      "file": "window_longer_CHFUSD.npz",
+      "window": "longer",
+      "asset": "CHFUSD",
+      "asset_class": "Currencies"
+    },
+    {
+      "kind": "paper",
+      "file": "paper_JPYUSD.npz",
+      "asset": "JPYUSD",
+      "asset_class": "Currencies"
+    },
+    {
+      "kind": "baseline",
+      "file": "baseline_JPYUSD.npz",
+      "asset": "JPYUSD",
+      "asset_class": "Currencies"
+    },
+    {
+      "kind": "window",
+      "file": "window_no_burn_in_JPYUSD.npz",
+      "window": "no_burn_in",
+      "asset": "JPYUSD",
+      "asset_class": "Currencies"
+    },
+    {
+      "kind": "window",
+      "file": "window_longer_JPYUSD.npz",
+      "window": "longer",
+      "asset": "JPYUSD",
+      "asset_class": "Currencies"
+    },
+    {
+      "kind": "paper",
+      "file": "paper_AUDUSD.npz",
+      "asset": "AUDUSD",
+      "asset_class": "Currencies"
+    },
+    {
+      "kind": "baseline",
+      "file": "baseline_AUDUSD.npz",
+      "asset": "AUDUSD",
+      "asset_class": "Currencies"
+    },
+    {
+      "kind": "window",
+      "file": "window_no_burn_in_AUDUSD.npz",
+      "window": "no_burn_in",
+      "asset": "AUDUSD",
+      "asset_class": "Currencies"
+    },
+    {
+      "kind": "window",
+      "file": "window_longer_AUDUSD.npz",
+      "window": "longer",
+      "asset": "AUDUSD",
+      "asset_class": "Currencies"
+    },
+    {
+      "kind": "paper",
+      "file": "paper_GBPUSD.npz",
+      "asset": "GBPUSD",
+      "asset_class": "Currencies"
+    },
+    {
+      "kind": "baseline",
+      "file": "baseline_GBPUSD.npz",
+      "asset": "GBPUSD",
+      "asset_class": "Currencies"
+    },
+    {
+      "kind": "window",
+      "file": "window_no_burn_in_GBPUSD.npz",
+      "window": "no_burn_in",
+      "asset": "GBPUSD",
+      "asset_class": "Currencies"
+    },
+    {
+      "kind": "window",
+      "file": "window_longer_GBPUSD.npz",
+      "window": "longer",
+      "asset": "GBPUSD",
+      "asset_class": "Currencies"
+    },
+    {
+      "kind": "paper",
+      "file": "paper_CADUSD.npz",
+      "asset": "CADUSD",
+      "asset_class": "Currencies"
+    },
+    {
+      "kind": "baseline",
+      "file": "baseline_CADUSD.npz",
+      "asset": "CADUSD",
+      "asset_class": "Currencies"
+    },
+    {
+      "kind": "window",
+      "file": "window_no_burn_in_CADUSD.npz",
+      "window": "no_burn_in",
+      "asset": "CADUSD",
+      "asset_class": "Currencies"
+    },
+    {
+      "kind": "window",
+      "file": "window_longer_CADUSD.npz",
+      "window": "longer",
+      "asset": "CADUSD",
+      "asset_class": "Currencies"
+    },
+    {
+      "kind": "paper",
+      "file": "paper_EURUSD.npz",
+      "asset": "EURUSD",
+      "asset_class": "Currencies"
+    },
+    {
+      "kind": "baseline",
+      "file": "baseline_EURUSD.npz",
+      "asset": "EURUSD",
+      "asset_class": "Currencies"
+    },
+    {
+      "kind": "window",
+      "file": "window_no_burn_in_EURUSD.npz",
+      "window": "no_burn_in",
+      "asset": "EURUSD",
+      "asset_class": "Currencies"
+    },
+    {
+      "kind": "window",
+      "file": "window_longer_EURUSD.npz",
+      "window": "longer",
+      "asset": "EURUSD",
+      "asset_class": "Currencies"
+    },
+    {
+      "kind": "class",
+      "file": "class_stock_indices.npz",
+      "asset_class": "Stock indices",
+      "assets": [
+        "US",
+        "UK",
+        "AU",
+        "CH",
+        "JP",
+        "CA",
+        "DE"
+      ]
+    },
+    {
+      "kind": "class",
+      "file": "class_commodities.npz",
+      "asset_class": "Commodities",
+      "assets": [
+        "SUGAR",
+        "CORN",
+        "LCATTLE",
+        "WHEAT",
+        "COPPER",
+        "NATGAS",
+        "CRUDE"
+      ]
+    },
+    {
+      "kind": "class",
+      "file": "class_bonds.npz",
+      "asset_class": "Bonds",
+      "assets": [
+        "USBND",
+        "UKBND",
+        "CHBND",
+        "JPBND",
+        "AUBND",
+        "CABND",
+        "DEBND"
+      ]
+    },
+    {
+      "kind": "class",
+      "file": "class_currencies.npz",
+      "asset_class": "Currencies",
+      "assets": [
+        "CHFUSD",
+        "JPYUSD",
+        "AUDUSD",
+        "GBPUSD",
+        "CADUSD",
+        "EURUSD"
+      ]
+    }
+  ],
+  "runtime_seconds": 25.75450599999749,
+  "versions": {
+    "python": "3.13.13",
+    "numpy": "2.4.4",
+    "numba": "0.65.1"
+  }
+}

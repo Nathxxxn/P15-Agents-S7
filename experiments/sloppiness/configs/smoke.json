@@ -1,0 +1,11 @@
+{
+  "paper": {"retained_steps": 400, "burn_in": 0},
+  "analysis": {
+    "retained_steps": 400,
+    "burn_in": 40,
+    "seed_count": 2,
+    "windows": [{"name": "longer", "retained_steps": 600, "burn_in": 40}]
+  },
+  "profile_offsets": [-0.2, -0.01, -0.001, 0.0, 0.001, 0.01, 0.2],
+  "retain_jacobians": true
+}
